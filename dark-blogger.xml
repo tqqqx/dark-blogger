@@ -4,7 +4,7 @@
 <head>
 <meta content='width=device-width, initial-scale=1' name='viewport'/>
 <b:if cond='data:view.isHomepage or not data:view.featuredImage'>
-<meta content='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhDz6H0rfRwxezv9KrTG8500FTvtkr7kMQOYur8iILkEKRLE-oDKpCdBRwt79NzNcIhwweQUY-pEb5_i9Rg22Z4lD9YxNI4LJiLHfohLoIEqDNPFQpWyRQ5BRiFUJr_yo2_0GvKvZOHH_BC9KGGbGnt4qGi7LdvUEi6krApnz4MUD4Vv_qX9ysMQQIWTxGI/s1600/the69.png' property='og:image'/>
+<meta expr:content='snippet(data:skin.vars.default_share_image)' property='og:image'/>
 </b:if>
 <b:include data='blog' name='all-head-content'/>
 <title><b:if cond='data:view.isError'>页面未找到 | <data:blog.title.escaped/><b:elseif cond='data:view.isHomepage'/><data:blog.title.escaped/><b:elseif cond='data:view.search.label'/><data:view.search.label/> | <data:blog.title.escaped/><b:elseif cond='data:view.search.query'/><data:view.search.query.escaped/> | 搜索结果 | <data:blog.title.escaped/><b:elseif cond='data:view.isArchive'/><data:blog.pageName.escaped/> | <data:blog.title.escaped/><b:else/><data:view.title.escaped/> | <data:blog.title.escaped/></b:if></title>
@@ -15,7 +15,7 @@
 <b:if cond='data:view.featuredImage'>
 <meta expr:content='resizeImage(data:view.featuredImage, 1200, &quot;1200:630&quot;)' name='twitter:image'/>
 <b:else/>
-<meta content='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhDz6H0rfRwxezv9KrTG8500FTvtkr7kMQOYur8iILkEKRLE-oDKpCdBRwt79NzNcIhwweQUY-pEb5_i9Rg22Z4lD9YxNI4LJiLHfohLoIEqDNPFQpWyRQ5BRiFUJr_yo2_0GvKvZOHH_BC9KGGbGnt4qGi7LdvUEi6krApnz4MUD4Vv_qX9ysMQQIWTxGI/s1600/the69.png' name='twitter:image'/>
+<meta expr:content='snippet(data:skin.vars.default_share_image)' name='twitter:image'/>
 </b:if>
 <meta expr:content='data:view.isPost ? &quot;article&quot; : &quot;website&quot;' property='og:type'/>
 <b:skin version='1.0.0'><![CDATA[
@@ -56,6 +56,7 @@
   <Variable name="dark.muted.color" description="Dark secondary text" type="color" default="#999da4" value="#999da4"/>
   <Variable name="dark.border.color" description="Dark borders" type="color" default="#313643" value="#313643"/>
 </Group>
+<Variable name="default.share.image" description="Default share image" type="string" default="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhr1AQH1QHRIYJc4Tk5orQfr3PW71En8STpEcDZlKuWvYm8_tbx5UZAt1dmvOvZBfB-EafMfmkVDVvzQxMBiUYxQnzfIiLn759kFZSYehi0eTOrIPOGp5E79r1n2kUhKt3JEOidgZF5oNevFlwN-3o5K43rmeHMCNrBTfAKYyeuYsIuzfu_uURPVVC6geWW/s1600/the69.png" value="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhr1AQH1QHRIYJc4Tk5orQfr3PW71En8STpEcDZlKuWvYm8_tbx5UZAt1dmvOvZBfB-EafMfmkVDVvzQxMBiUYxQnzfIiLn759kFZSYehi0eTOrIPOGp5E79r1n2kUhKt3JEOidgZF5oNevFlwN-3o5K43rmeHMCNrBTfAKYyeuYsIuzfu_uURPVVC6geWW/s1600/the69.png"/>
 */
 :root{--bg:$(body.background.color);--surface:$(surface.color);--text:$(body.text.color);--muted:$(muted.text.color);--border:$(border.color);--accent:$(accent.color);--on-accent:$(accent.text.color);--header-bg:$(header.background.color);--header-text:$(header.text.color);--footer-bg:$(footer.background.color);--footer-text:$(footer.text.color);--body-font:$(body.font);--heading-font:$(heading.font);--width:$(content.width);--radius:$(card.radius);--cols:2;--cols-md:2;--ratio:16/9;color-scheme:dark}
 @media (prefers-color-scheme:dark){:root{--bg:$(dark.background.color);--surface:$(dark.surface.color);--text:$(dark.text.color);--muted:$(dark.muted.color);--border:$(dark.border.color);color-scheme:dark}}
@@ -124,7 +125,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .card-tags{display:flex;flex-wrap:wrap;gap:6px}.post-full .post-body{padding-bottom:40px}.post-full .post-body>:last-child{margin-bottom:0}.post-full .card-tags{margin-top:0;padding-top:20px;border-top:1px solid color-mix(in srgb,var(--text) 22%,var(--border))}
 .card-tag{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent);padding:3px 10px;border-radius:999px;position:relative;z-index:2}
 .card-tag:hover{text-decoration:none;background:var(--accent);color:var(--on-accent)}
-.card-title{font:var(--heading-font);font-size:1.28rem;font-weight:700;line-height:1.28;margin:0}
+.card-title{font:var(--heading-font);font-size:1.28rem;font-weight:700;line-height:1.28;margin:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;text-overflow:ellipsis;word-break:break-word;max-height:calc(1.28em * 2)}
 .card-meta{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:.8rem;color:var(--muted)}
 .card-meta .dot{opacity:.5}
 .lst-masonry .posts{display:block;columns:var(--cols);column-gap:24px}
@@ -229,7 +230,7 @@ body:not(#layout) .pager-link.is-shown{display:inline-flex}
 .PopularPosts article:last-child{border-bottom:0}
 .PopularPosts .item-thumbnail{flex:none;width:100%}
 .PopularPosts .item-thumbnail img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:calc(var(--radius) * .6)}
-.PopularPosts .post-title{font:var(--heading-font);font-size:.98rem;font-weight:700;line-height:1.35;margin:0}
+.PopularPosts .post-title{font:var(--heading-font);font-size:.98rem;font-weight:700;line-height:1.35;margin:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;text-overflow:ellipsis;word-break:break-word;max-height:calc(1.35em * 2)}
 .PopularPosts .post-title a{color:var(--text)}
 .PopularPosts .post-title a:hover{color:var(--accent);text-decoration:none}
 .BlogArchive ul.flat{display:flex;flex-direction:column;gap:8px}
@@ -496,7 +497,7 @@ body#layout .credit{display:block}
 </b:if>
 </b:loop>
 <b:if cond='data:view.isPost'>
-<section class='related-posts' id='fs-related' expr:data-current='data:blog.url' expr:data-feed='data:blog.homepageUrl + &quot;feeds/posts/summary?alt=json&amp;max-results=150&quot;'>
+<section class='related-posts' id='fs-related' expr:data-current='data:blog.url' expr:data-default-image='snippet(data:skin.vars.default_share_image)' expr:data-feed='data:blog.homepageUrl + &quot;feeds/posts/summary?alt=json&amp;max-results=150&quot;'>
 <h2 class='section-title'>猜你喜欢</h2>
 <div class='related-grid' id='fs-related-grid'></div>
 </section>
@@ -524,9 +525,9 @@ body#layout .credit{display:block}
 </b:if>
 <b:else/>
 <b:if cond='data:i &lt; 2'>
-<img expr:alt='data:post.title' src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhDz6H0rfRwxezv9KrTG8500FTvtkr7kMQOYur8iILkEKRLE-oDKpCdBRwt79NzNcIhwweQUY-pEb5_i9Rg22Z4lD9YxNI4LJiLHfohLoIEqDNPFQpWyRQ5BRiFUJr_yo2_0GvKvZOHH_BC9KGGbGnt4qGi7LdvUEi6krApnz4MUD4Vv_qX9ysMQQIWTxGI/s1600/the69.png' height='405' width='720'/>
+<img expr:alt='data:post.title' expr:src='snippet(data:skin.vars.default_share_image)' height='405' width='720'/>
 <b:else/>
-<img expr:alt='data:post.title' src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhDz6H0rfRwxezv9KrTG8500FTvtkr7kMQOYur8iILkEKRLE-oDKpCdBRwt79NzNcIhwweQUY-pEb5_i9Rg22Z4lD9YxNI4LJiLHfohLoIEqDNPFQpWyRQ5BRiFUJr_yo2_0GvKvZOHH_BC9KGGbGnt4qGi7LdvUEi6krApnz4MUD4Vv_qX9ysMQQIWTxGI/s1600/the69.png' height='405' loading='lazy' width='720'/>
+<img expr:alt='data:post.title' expr:src='snippet(data:skin.vars.default_share_image)' height='405' loading='lazy' width='720'/>
 </b:if>
 </b:if>
 </div>
@@ -848,7 +849,7 @@ body#layout .credit{display:block}
 <article class='post-full' itemscope='itemscope' expr:itemtype='data:view.isPost ? &quot;https://schema.org/BlogPosting&quot; : &quot;https://schema.org/WebPage&quot;'>
 <b:if cond='data:view.isPost'>
 <meta expr:content='data:post.url.canonical' itemprop='mainEntityOfPage'/>
-<b:if cond='data:post.featuredImage'><meta expr:content='resizeImage(data:post.featuredImage, 1200, &quot;1200:630&quot;)' itemprop='image'/><b:else/><meta content='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhDz6H0rfRwxezv9KrTG8500FTvtkr7kMQOYur8iILkEKRLE-oDKpCdBRwt79NzNcIhwweQUY-pEb5_i9Rg22Z4lD9YxNI4LJiLHfohLoIEqDNPFQpWyRQ5BRiFUJr_yo2_0GvKvZOHH_BC9KGGbGnt4qGi7LdvUEi6krApnz4MUD4Vv_qX9ysMQQIWTxGI/s1600/the69.png' itemprop='image'/></b:if>
+<b:if cond='data:post.featuredImage'><meta expr:content='resizeImage(data:post.featuredImage, 1200, &quot;1200:630&quot;)' itemprop='image'/><b:else/><meta expr:content='snippet(data:skin.vars.default_share_image)' itemprop='image'/></b:if>
 <meta expr:content='data:post.lastUpdated.iso8601' itemprop='dateModified'/>
 <b:if cond='data:view.description != &quot;&quot;'>
 <meta expr:content='data:view.description.escaped' itemprop='description'/>
@@ -906,7 +907,7 @@ body#layout .credit{display:block}
   "datePublished": "<data:post.date.iso8601.jsonEscaped/>",
   "dateModified": "<data:post.lastUpdated.iso8601.jsonEscaped/>",
   <b:if cond='data:post.featuredImage'>"image": "<b:eval expr='resizeImage(data:post.featuredImage, 1200, "1200:630").jsonEscaped'/>",
-  <b:else/>"image": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhDz6H0rfRwxezv9KrTG8500FTvtkr7kMQOYur8iILkEKRLE-oDKpCdBRwt79NzNcIhwweQUY-pEb5_i9Rg22Z4lD9YxNI4LJiLHfohLoIEqDNPFQpWyRQ5BRiFUJr_yo2_0GvKvZOHH_BC9KGGbGnt4qGi7LdvUEi6krApnz4MUD4Vv_qX9ysMQQIWTxGI/s1600/the69.png",
+  <b:else/>"image": "<b:eval expr='snippet(data:skin.vars.default_share_image)'/>",
   </b:if>"author": {
     "@type": "Person",
     "name": "<data:post.author.name.jsonEscaped/>"
@@ -1131,6 +1132,12 @@ body#layout .credit{display:block}
             <div class='item-thumbnail'>
               <a expr:href='data:post.url'>
                 <img expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 720, &quot;16:9&quot;)' height='405' loading='lazy' width='720'/>
+              </a>
+            </div>
+          <b:else/>
+            <div class='item-thumbnail'>
+              <a expr:href='data:post.url'>
+                <img expr:alt='data:post.title' expr:src='snippet(data:skin.vars.default_share_image)' height='405' loading='lazy' width='720'/>
               </a>
             </div>
           </b:if>
@@ -1446,7 +1453,7 @@ body#layout .credit{display:block}
           var safe=esc(p.title);
           var media=p.img
             ? '<img alt="'+safe+'" src="'+esc(p.img)+'" height="405" loading="lazy" width="720"/>'
-            : '<img alt="'+safe+'" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhDz6H0rfRwxezv9KrTG8500FTvtkr7kMQOYur8iILkEKRLE-oDKpCdBRwt79NzNcIhwweQUY-pEb5_i9Rg22Z4lD9YxNI4LJiLHfohLoIEqDNPFQpWyRQ5BRiFUJr_yo2_0GvKvZOHH_BC9KGGbGnt4qGi7LdvUEi6krApnz4MUD4Vv_qX9ysMQQIWTxGI/s1600/the69.png" height="405" loading="lazy" width="720"/>';
+            : '<img alt="'+safe+'" src="'+esc(box.getAttribute('data-default-image')||'')+'" height="405" loading="lazy" width="720"/>';
           html+='<article class="card"><a class="card-link" href="'+esc(p.href)+'" aria-label="'+safe+'"></a><div class="card-media">'+media+'</div><div class="card-body"><h2 class="card-title">'+safe+'</h2><div class="card-meta"><time class="fs-hkt" datetime="'+esc(p.published)+'">'+(fsHktYmd(p.published)||'')+'</time></div></div></article>';
         }
         grid.innerHTML=html;
