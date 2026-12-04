@@ -2,6 +2,7 @@
 
 这是一份 Blogger Layouts 主题。把它导入你自己的 Blogspot 博客后，页眉标题、版权里的博客名、作者名等会跟随后台设置自动变化。但默认分享图、页脚 𝕏 链接，以及四条法律页路径，是写在主题文件里的：不改的话，分享预览和列表缺封面时仍会用到原作者的图片，页脚也会链到原作者的 𝕏 账号，或指向你尚未创建的页面。
 
+你可以把本说明在仓库里重命名为 `README.md`。导入用的是随附的主题 XML 文件。
 
 ## 1. 导入主题
 
@@ -33,17 +34,19 @@ Blogger 在导入或替换主题后，常常会保留博客里已有的布局 HT
 
 ## 3. 必须在主题文件里改的内容
 
-下面两处会直接露出原作者的图片或账号，导入前或导入后请在主题 HTML 里全部替换。法律页路径若你不打算使用同一组地址，也要在这里改。
+下面两处会直接露出原作者的图片或账号，导入前或导入后请在主题 HTML 里改掉。默认图只改一个变量，见第 3.1 节。法律页路径若你不打算使用同一组地址，也要在这里改。
 
-### 3.1 默认图（同一地址共 7 处）
+### 3.1 默认图（只改一处）
 
-主题写死了一张 1200×630 的默认图，文件名是 `the69.png`，完整地址是：
+默认图是一张 1200×630 的图片，文件名是 `the69.png`。地址只写在主题样式变量里一次。这个变量在 `b:skin` 开头的变量定义中，名字是 `default.share.image`。在「编辑 HTML」里搜索 `default.share.image` 就能找到它，在当前主题里是第 59 行：
 
+```xml
+<Variable name="default.share.image" description="Default share image" type="string" default="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhr1AQH1QHRIYJc4Tk5orQfr3PW71En8STpEcDZlKuWvYm8_tbx5UZAt1dmvOvZBfB-EafMfmkVDVvzQxMBiUYxQnzfIiLn759kFZSYehi0eTOrIPOGp5E79r1n2kUhKt3JEOidgZF5oNevFlwN-3o5K43rmeHMCNrBTfAKYyeuYsIuzfu_uURPVVC6geWW/s1600/the69.png" value="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhr1AQH1QHRIYJc4Tk5orQfr3PW71En8STpEcDZlKuWvYm8_tbx5UZAt1dmvOvZBfB-EafMfmkVDVvzQxMBiUYxQnzfIiLn759kFZSYehi0eTOrIPOGp5E79r1n2kUhKt3JEOidgZF5oNevFlwN-3o5K43rmeHMCNrBTfAKYyeuYsIuzfu_uURPVVC6geWW/s1600/the69.png"/>
 ```
-https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhDz6H0rfRwxezv9KrTG8500FTvtkr7kMQOYur8iILkEKRLE-oDKpCdBRwt79NzNcIhwweQUY-pEb5_i9Rg22Z4lD9YxNI4LJiLHfohLoIEqDNPFQpWyRQ5BRiFUJr_yo2_0GvKvZOHH_BC9KGGbGnt4qGi7LdvUEi6krApnz4MUD4Vv_qX9ysMQQIWTxGI/s1600/the69.png
-```
 
-这 7 处用的是完全相同的地址，作用分别是：
+这一行里有两个属性，`value` 和 `default`，现在是同一个地址。网站实际用的是 `value`。这种字符串变量不会出现在主题设计器的可视化选项里，只能在「编辑 HTML」里改。把同一行的 `default` 也改成新地址，是为了以后恢复默认时不会变回旧图。两个属性在同一行，不用去别处再找。
+
+下面这些地方都读取这个变量，不用再单独改地址：
 
 1. 页面头部的 `og:image`（首页，以及没有封面的页面）
 2. 页面头部的 `twitter:image`（没有封面时的回退图）
@@ -51,15 +54,16 @@ https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhDz6H0rfRwxezv9KrTG85
 4. 同上，没有封面的列表卡片（靠后的卡片，带延迟加载）
 5. 文章页微数据 `itemprop="image"`（没有封面时的回退图）
 6. 文章页 JSON-LD 里的 `"image"`（没有封面时的回退图）
-7. 文章页「猜你喜欢」脚本里，相关文章没有缩略图时的回退图
+7. 侧栏「热门文章」里，没有封面的缩略图
+8. 文章页「猜你喜欢」。这段脚本在 CDATA 里，不能直接写这个变量，所以它读取「猜你喜欢」区块上的 `data-default-image`。这个属性由变量自动填入，不用手改。
 
-有封面的文章会改用该篇文章的封面，不必改封面相关的 `resizeImage` 代码。主题里也没有其他 `blogger.googleusercontent.com` 默认图地址。
+有封面的文章会改用该篇文章的封面，不必改封面相关的 `resizeImage` 代码。主题里的默认图地址只出现在上面这一行变量里。
 
 **怎么改：**
 
 1. 准备一张约 1200×630、比例 16:9 的图。
 2. 在 Blogger 里上传（写文章时插入图片即可），复制它的公开地址。请使用可直接访问的 `blogger.googleusercontent.com` 地址（或同样公开可访问的地址），建议带 `s1600` 或更大尺寸。
-3. 在主题 HTML 里搜索上面整段旧地址，**7 处全部替换**成你的新地址，不要只改分享标签。
+3. 在主题 HTML 里搜索 `default.share.image`，只改这一行。把 `value` 里的地址换成你的新地址，同一行的 `default` 也换成同一个新地址。
 
 ### 3.2 页脚「关注我们」里的 𝕏 链接
 
@@ -155,7 +159,7 @@ var HKT='Asia/Hong_Kong';
 1. 首页页眉标题已是你的博客名；页眉下方不再出现整站说明标语。
 2. 「设置 > 基本 > 说明」已填写，页脚「关于本站」显示的是这段文字；若说明为空，前台不显示该栏目。
 3. 页脚「关注我们」已是你自己的链接，而不是 `https://x.com/tqqqxi`。
-4. 没有封面的列表卡片、无封面文章的分享预览，以及「猜你喜欢」里没有缩略图的条目，用的都是你的默认图，而不是 `the69.png`。
+4. 没有封面的列表卡片、侧栏「热门文章」、无封面文章的分享预览，以及「猜你喜欢」里没有缩略图的条目，用的都是你的默认图，而不是 `the69.png`。
 5. 页脚「关于我们」「联系我们」「服务条款」「隐私政策」能打开你自己的页面。
 6. 在「布局」里确认没有残留的旧 HTML 小工具。
 7. 不要删除 `all-head-content` 和 `google-analytics` 这两处官方引用。
